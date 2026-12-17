@@ -1,6 +1,6 @@
 cask "i-db" do
-  version "1.2.0"
-  sha256 "17cf1e4f256082470b1ccfe7eeb3b54d6ee56eb14dc3074fc6baea86dadaa58e"
+  version "1.3.4"
+  sha256 "af8799e1e4c1d07107e560be4fa4ea41ad51e839abf1dd6e6026c111548efc26"
 
   url "https://github.com/Jeong-Jae-Hun/i-db/releases/download/v#{version}/i-db_darwin_arm64.zip"
   name "i-db"
@@ -8,13 +8,9 @@ cask "i-db" do
   homepage "https://github.com/Jeong-Jae-Hun/i-db"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "i-db.app"
-
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/i-db.app"]
-  end
 
   # ~/.config/db holds remote.json shared with the db CLI, so only the GUI's own files go
   zap trash: [
